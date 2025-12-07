@@ -123,7 +123,7 @@ func ProbeICMP(ctx context.Context, target string, module config.Module, registr
 			// "udp" here means unprivileged -- not the protocol "udp".
 			icmpConn, err = icmp.ListenPacket("udp6", srcIP.String())
 			if err != nil {
-				logger.Error("Unable to do unprivileged listen on socket, will attempt privileged", "err", err)
+				logger.Debug("Unable to do unprivileged listen on socket, will attempt privileged", "err", err)
 			} else {
 				privileged = false
 			}
@@ -175,7 +175,7 @@ func ProbeICMP(ctx context.Context, target string, module config.Module, registr
 			if tryUnprivileged {
 				icmpConn, err = icmp.ListenPacket("udp4", srcIP.String())
 				if err != nil {
-					logger.Error("Unable to do unprivileged listen on socket, will attempt privileged", "err", err)
+					logger.Debug("Unable to do unprivileged listen on socket, will attempt privileged", "err", err)
 				} else {
 					privileged = false
 				}
